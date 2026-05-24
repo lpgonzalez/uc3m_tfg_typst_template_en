@@ -1,0 +1,25 @@
+# =====================================================================
+#  Generated files — not versioned
+# =====================================================================
+
+# Compiled PDF. Comment it out if you prefer to version the sample PDF.
+main.pdf
+
+# Preview renders and test PDFs.
+render-*.png
+*_test.pdf
+_*.pdf
+
+# Typst local cache (downloaded @preview packages, etc.).
+.typst/
+
+# =====================================================================
+#  Operating system and editors
+# =====================================================================
+.DS_Store
+Thumbs.db
+
+# Python (in case a virtual environment is used for tools/polish.py).
+__pycache__/
+*.pyc
+.venv/

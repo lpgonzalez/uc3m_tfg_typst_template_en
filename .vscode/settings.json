@@ -1,0 +1,10 @@
+{
+  // For the Tinymist (Typst) VS Code extension.
+  // Tells the preview where the template's embedded fonts are (TeX Gyre
+  // Heros/Cursor and OpenMoji).
+  "tinymist.fontPaths": ["fonts"],
+
+  // PDF export from the editor (set it as you prefer).
+  "tinymist.exportPdf": "never",
+  "tinymist.compileStatus": "enable"
+}
