@@ -13,7 +13,7 @@
 // =====================================================================
 
 #let acronyms = (
-  (key: "gul", short: "GUL", long: "Linux Users Group"),
+  (key: "gul", short: "GUL", long: "Grupo de Usuarios de Linux"),
   (key: "os", short: "OS", long: "Operating System"),
   (key: "uc3m", short: "UC3M", long: "Universidad Carlos III de Madrid"),
 )
@@ -21,8 +21,8 @@
 #let glossary-terms = (
   (
     key: "gul-g",
-    short: "Linux Users Group",
-    description: "A student association interested in computers and computing, sharing the common goal of using and promoting free software.",
+    short: "Grupo de Usuarios de Linux",
+    description: "(Linux Users Group) A student association interested in computers and computing, sharing the common goal of using and promoting free software.",
   ),
   (
     key: "uc3m-g",
