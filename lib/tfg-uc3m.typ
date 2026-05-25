@@ -85,7 +85,7 @@
   show figure: set block(above: 1.6em, below: 1.8em)
   show figure.where(kind: image): set figure(supplement: [Figure])
   show figure.where(kind: table): set figure(supplement: [Table])
-  show figure.where(kind: raw): set figure(supplement: [Listing])
+  show figure.where(kind: raw): set figure(supplement: [Code])
   set figure.caption(separator: [. ])        // "Table 1. ..." (like labelsep=period)
   show figure.caption: set text(size: 10pt)
 
