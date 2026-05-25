@@ -17,7 +17,10 @@
   set document(
     title: info.at("title", default: ""),
     author: info.at("author", default: ""),
-    keywords: info.at("keywords", default: ()),
+    // PDF subject (= type of work and degree) and keywords, as in the LaTeX template.
+    description: info.at("thesis-type", default: "") + " -- " + info.at("degree", default: ""),
+    keywords: (info.at("thesis-type", default: ""), info.at("university", default: ""))
+      + info.at("keywords", default: ()),
   )
 
   // --- Typography: TeX Gyre Heros (body) and Cursor (monospace) ---

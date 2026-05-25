@@ -12,6 +12,7 @@
   author: "Name Surname",
   advisor: "Advisor's name",
   degree: "Bachelor in Computer Science and Engineering",
+  university: "Universidad Carlos III de Madrid",
   academic-year: "2024-2025",
   thesis-type: "Bachelor's Thesis",
   place-and-date: "Leganés, June 2025",
