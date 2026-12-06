@@ -97,7 +97,7 @@
 
     [*Question 3.* In my interaction with GenAI tools I have provided *personal data* with the due authorisation of the parties involved.]
     qtable(
-      ai-yes-cell(personal-data, [YES, I have used such data with the authorisation of the parties involved and in accordance with the instructions in the guide approved by the University]),
+      ai-yes-cell(personal-data, [YES, I have used such data with the authorisation of the parties involved and in accordance with the instructions in the #link("https://www.uc3m.es/secretaria-virtual/media/secretaria-virtual/doc/archivo/doc_guia-proteccion-datos/guia-basica-de-actuacion-para-los-supuestos-de-tratamiento-de-datos-personales-en-el-proceso-de-elaboracion-de-una-tesis-doctoral-o-un-trabajo-fin-de-titulacion-2.pdf")[guide approved by the University]]),
       ai-no-cell(personal-data, [NO, I have not used personal data]),
     )
 

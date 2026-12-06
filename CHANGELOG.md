@@ -5,6 +5,12 @@ All notable changes to this template are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this template adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+- The AI-use declaration now links the personal data guide published by
+  UC3M, as the LaTeX template does.
+
 ## [1.0.0] - 2026-05-24
 
 First release: **port to [Typst](https://typst.app/)** of the
