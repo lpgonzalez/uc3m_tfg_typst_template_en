@@ -1,5 +1,5 @@
 #import "/lib/tfg-uc3m.typ": landscape, azulUC3M
-#import "@preview/mitex:0.2.4": mitex
+#import "@preview/mitex:0.2.7": mitex
 #import "@preview/glossarium:0.5.4": gls, glspl
 #import "@preview/subpar:0.2.2"
 

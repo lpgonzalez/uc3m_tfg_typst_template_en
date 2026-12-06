@@ -10,6 +10,8 @@ and this template adheres to [Semantic Versioning](https://semver.org/).
 ### Fixed
 - The AI-use declaration now links the personal data guide published by
   UC3M, as the LaTeX template does.
+- The template compiles again with Typst 0.15.1: the *mitex* package moves
+  from version 0.2.4, which fails with it, to 0.2.7.
 
 ## [1.0.0] - 2026-05-24
 
