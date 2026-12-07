@@ -4,6 +4,11 @@
   // Heros/Cursor, New Computer Modern Math and OpenMoji).
   "tinymist.fontPaths": ["fonts"],
 
+  // No system fonts, as in the README's compile command. Tinymist still uses
+  // the fonts built into Typst: the preview looks like the PDF from the
+  // README's command, but it is not identical.
+  "tinymist.systemFonts": false,
+
   // PDF export from the editor (set it as you prefer).
   "tinymist.exportPdf": "never",
   "tinymist.compileStatus": "enable"

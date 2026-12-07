@@ -44,6 +44,9 @@ and this template adheres to [Semantic Versioning](https://semver.org/).
   the PEP 723 standard, and runs with `uv run tools/polish.py`.
   `tools/requirements.txt` is gone. Compiling the template still needs nothing
   but Typst and `fonts/`.
+- **The VS Code preview does not use system fonts**
+  (`"tinymist.systemFonts": false`), and the README warns that it is not
+  identical to the final PDF.
 
 ## [1.0.0] - 2026-05-24
 

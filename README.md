@@ -63,9 +63,13 @@ with the same fonts on any machine. The result is `main.pdf`.
 ### In VS Code (Tinymist extension)
 
 Install the **Tinymist Typst** extension and open the folder. The
-`.vscode/settings.json` file already includes `"tinymist.fontPaths": ["fonts"]`,
-so the preview uses the right fonts with no setup. Open `main.typ` and click the
-preview button.
+`.vscode/settings.json` file already includes `"tinymist.fontPaths": ["fonts"]`
+and `"tinymist.systemFonts": false`, so the preview uses the template's fonts and
+not your system's, with no setup. Open `main.typ` and click the preview button.
+
+Even so, Tinymist still uses the fonts built into Typst, and there is no setting
+to remove them: the preview looks like the final PDF, but it is not identical.
+**The PDF that counts is the one from the compile command above.**
 
 ### On typst.app (web)
 
