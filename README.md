@@ -238,26 +238,47 @@ It ends with "Touched up -> main.pdf". If you have [uv](https://docs.astral.sh/u
 
 `tools/check.sh` compiles the template and checks what Typst does not say:
 Typst finishes fine even if it swaps one font for another or leaves an index
-empty. It needs Typst and the `pdffonts`, `pdfinfo` and `pdftotext` commands,
-which come in the `poppler-utils` package of Linux distributions. From the
-project folder:
+empty. It checks the PDF as it is published: PDF/A-2b and touched up with
+`tools/polish.py`. It needs Typst, the `pdffonts`, `pdfinfo` and `pdftotext`
+commands (from the `poppler-utils` package), `pipx` and pypdf (from the
+`python3-pypdf` package). On Debian and Ubuntu:
+
+```bash
+sudo apt install poppler-utils pipx python3-pypdf
+```
+
+From the project folder:
 
 ```bash
 bash tools/check.sh
 ```
+
+With a path after it (`bash tools/check.sh template.pdf`), if everything is
+fine it leaves the checked PDF there; that way, the one published is the same
+one that passed the check.
 
 If everything is fine, it ends with "All good." and exits with 0; if not, it
 marks every failing check with "FAIL" (in red, in a terminal) and exits with 1.
 It checks:
 
 - that Typst exits with 0 and no warnings;
-- that two compilations give the same PDF, byte for byte;
+- that `tools/polish.py` touches up the PDF without failing;
+- that two compilations, with their touch-up, give the same PDF, byte for byte;
 - the number of pages;
 - that the fonts in the PDF are exactly the expected ones from `fonts/`, and
   that all of them are embedded;
 - that every generated section (the three indexes, the abstract, the resumen,
   the acronyms, the glossary, the bibliography and the AI declaration) contains
-  a text that only appears if it was generated.
+  a text that only appears if it was generated;
+- and, read back with pypdf, what the touch-up writes: each `Template.*`
+  metadata field with the value in `tools/template_info.json`, that the document
+  opens with the bookmarks panel (`PageMode /UseOutlines`), that there are
+  bookmarks and none carries the numbering in front, and that the PDF still
+  declares PDF/A-2b.
+
+**The PDF/A part checks that the declaration survives the touch-up, not that
+the PDF conforms**: a PDF can declare itself PDF/A-2b and not be it. To validate
+it for real, [veraPDF](https://verapdf.org).
 
 It checks the template as published, with the demo chapter: with a real thesis
 inside, it fails, and that is expected.

@@ -10,7 +10,10 @@ and this template adheres to [Semantic Versioning](https://semver.org/).
 ### Added
 - **`tools/check.sh`**, for maintainers: compiles and checks what Typst does
   not say (the exact fonts in the PDF, the pages, that the PDF is reproducible
-  and that every generated section has content).
+  and that every generated section has content). It checks the PDF as it is
+  published, PDF/A-2b and touched up, and reads back with pypdf the
+  `Template.*` metadata, the bookmarks panel and the PDF/A declaration; with a
+  path after it, it leaves the checked PDF there.
 - The README explains how to get a reproducible PDF with `SOURCE_DATE_EPOCH`,
   and that the Typst version goes inside the PDF.
 
