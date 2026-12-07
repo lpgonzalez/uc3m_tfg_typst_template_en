@@ -23,6 +23,10 @@ and this template adheres to [Semantic Versioning](https://semver.org/).
   in `fonts/` have their own. It now has a licenses section, each font carries
   its license text in `fonts/`, and the demo chapter credits OpenMoji, as its
   CC BY-SA 4.0 license asks.
+- **`tools/polish.py` no longer changes the PDF identifier** (`/ID`) when
+  touching it up, so two touched-up compilations of the same document give the
+  same PDF. And it uses `import pymupdf`, because the `fitz` name is
+  deprecated.
 
 ### Changed
 - **All fonts come from `fonts/`**, and compilation uses no others: neither

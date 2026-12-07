@@ -38,7 +38,7 @@ import sys
 import shutil
 
 try:
-    import fitz  # PyMuPDF
+    import pymupdf as fitz  # PyMuPDF (the "fitz" name is deprecated)
 except ImportError:
     sys.exit("PyMuPDF is missing. Run the script with:  pipx run --path tools/polish.py")
 
@@ -105,7 +105,9 @@ def polish(src: str, dst: str) -> None:
 
     # INCREMENTAL save: keeps the original objects and, with them, PDF/A-2b
     # validity (OutputIntent, XMP, etc.).
-    doc.save(dst, incremental=True, encryption=fitz.PDF_ENCRYPT_KEEP)
+    # no_new_id: keeps the /ID Typst set. Without it, PyMuPDF generates a new
+    # one on every save and two PDFs of the same document are no longer equal.
+    doc.save(dst, incremental=True, encryption=fitz.PDF_ENCRYPT_KEEP, no_new_id=True)
     doc.close()
     print(f"Touched up -> {dst}  (PageMode=UseOutlines, bookmarks without numbering, "
           f"{n_meta} Template.* fields)")
