@@ -33,7 +33,7 @@ compilation, this is your option.
   you compile (with an internet connection); afterwards they stay in the local
   cache.
 - Nothing else: Typst and `fonts/` are enough to compile. The optional
-  `tools/polish.py` touch-up also needs [uv](https://docs.astral.sh/uv/) (see
+  `tools/polish.py` touch-up also needs [pipx](https://pipx.pypa.io/) (see
   below), but it is not needed to compile.
 
 ---
@@ -189,7 +189,7 @@ format with embedded fonts and metadata. To generate it:
 3. *(Optional)* Run the bookmark and metadata touch-up:
 
    ```bash
-   uv run tools/polish.py
+   pipx run --path tools/polish.py
    ```
 
 4. Validate the result with [veraPDF](https://verapdf.org) or Adobe Preflight
@@ -220,14 +220,17 @@ automatically. The `Template.*` values are edited in `tools/template_info.json`
 **It is a maintainer's tool, not a requirement to compile**: compiling only
 needs Typst and `fonts/`. It needs Python 3.10 or later and PyMuPDF, which are
 declared inside the script itself, in its `# /// script` block (the PEP 723
-standard). [uv](https://docs.astral.sh/uv/) reads that block and prepares a
-separate environment with the dependency, so nothing is installed by hand:
+standard). [pipx](https://pipx.pypa.io/), which Debian and Ubuntu package
+(`sudo apt install pipx`), reads that block and prepares a separate environment
+with the dependency, so nothing is installed by hand:
 
 ```bash
-uv run tools/polish.py
+pipx run --path tools/polish.py
 ```
 
-Any other tool that understands PEP 723 works the same.
+It ends with "Touched up -> main.pdf". If you have [uv](https://docs.astral.sh/uv/),
+`uv run tools/polish.py` does the same; and any other tool that understands PEP
+723 works too.
 
 ---
 

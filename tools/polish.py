@@ -20,13 +20,13 @@
 #  natively in lib/ai-declaration.typ, so there is nothing to do here for it.
 #
 #  Usage:
-#      uv run tools/polish.py                 # touch up main.pdf in place
-#      uv run tools/polish.py input.pdf       # touch up that PDF in place
-#      uv run tools/polish.py in.pdf out.pdf
+#      pipx run --path tools/polish.py                 # touch up main.pdf in place
+#      pipx run --path tools/polish.py input.pdf       # touch up that PDF in place
+#      pipx run --path tools/polish.py in.pdf out.pdf
 #
-#  Requirement: PyMuPDF, declared in the "script" block above (PEP 723). uv
-#  reads it and installs the dependency in a separate environment; any other
-#  tool that understands PEP 723 works the same.
+#  Requirement: PyMuPDF, declared in the "script" block above (PEP 723). pipx
+#  reads it and installs the dependency in a separate environment. So does uv
+#  (uv run tools/polish.py), and any tool that understands PEP 723.
 #  Recompile main.pdf before running it (the update is incremental).
 #  The Template.* values are edited in tools/template_info.json.
 # =====================================================================
@@ -40,7 +40,7 @@ import shutil
 try:
     import fitz  # PyMuPDF
 except ImportError:
-    sys.exit("PyMuPDF is missing. Run the script with:  uv run tools/polish.py")
+    sys.exit("PyMuPDF is missing. Run the script with:  pipx run --path tools/polish.py")
 
 # File with the template metadata (next to this script).
 _INFO_JSON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "template_info.json")
