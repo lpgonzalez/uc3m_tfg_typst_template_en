@@ -27,8 +27,15 @@
   set text(font: "TeX Gyre Heros", size: 12pt, lang: lang)
   set par(justify: true, leading: 0.78em)   // line spacing ~1.15 (adjustable)
 
-  // Colour emojis automatically with OpenMoji
-  show regex("[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}]"): set text(font: "OpenMoji")
+  // Colour emojis, automatically with OpenMoji. The range leaves out the ✓
+  // (U+2713): in a table or in the AI declaration it is a text sign, not an
+  // emoji, and it comes from New Computer Modern Math, the maths font.
+  show regex("[\u{1F000}-\u{1FAFF}\u{2600}-\u{2712}\u{2714}-\u{27BF}\u{2B00}-\u{2BFF}]"): set text(font: "OpenMoji")
+  show "✓": set text(font: "New Computer Modern Math")
+
+  // List bullets: LaTeX's (•, –, ∗, ·), which are in Heros. Typst's default
+  // ones use ‣, which Heros does not have.
+  set list(marker: ([•], [–], [∗], [·]))
 
   // --- A4 page, UC3M margins; two-sided header (even/odd) ---
   set page(

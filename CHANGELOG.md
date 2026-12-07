@@ -13,6 +13,19 @@ and this template adheres to [Semantic Versioning](https://semver.org/).
 - The template compiles again with Typst 0.15.1: the *mitex* package moves
   from version 0.2.4, which fails with it, to 0.2.7.
 
+### Changed
+- **All fonts come from `fonts/`**, and compilation uses no others: neither
+  the system's nor the ones built into Typst (`--ignore-system-fonts` and
+  `--ignore-embedded-fonts`). Before, the ✓ and the second-level bullet came
+  from whatever each machine had, and the PDF changed depending on where it
+  was compiled.
+- **New Computer Modern Math is added to `fonts/`**: it is the maths font,
+  which used to be taken from inside Typst.
+- **The ✓ comes from New Computer Modern Math**, as a text sign, and no longer
+  goes through OpenMoji.
+- **List bullets are LaTeX's** (•, –, ∗, ·), which are in TeX Gyre Heros,
+  instead of Typst's defaults.
+
 ## [1.0.0] - 2026-05-24
 
 First release: **port to [Typst](https://typst.app/)** of the

@@ -1,8 +1,9 @@
 // =====================================================================
 //  UC3M BACHELOR'S THESIS (TFG) — MAIN DOCUMENT (Typst)
 //  ---------------------------------------------------------------------
-//  Compile (normal PDF):  typst compile --font-path fonts main.typ
-//  Compile (PDF/A-2b):    typst compile --pdf-standard a-2b --font-path fonts main.typ
+//  Compile (normal PDF):  typst compile --font-path fonts --ignore-system-fonts --ignore-embedded-fonts main.typ
+//  Compile (PDF/A-2b):    typst compile --pdf-standard a-2b --font-path fonts --ignore-system-fonts --ignore-embedded-fonts main.typ
+//  (The three font options are explained in the README.)
 // =====================================================================
 
 // YOUR DATA lives in config.typ (edit it there).

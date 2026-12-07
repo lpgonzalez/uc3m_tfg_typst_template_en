@@ -23,8 +23,9 @@ compilation, this is your option.
 
 - **[Typst](https://github.com/typst/typst) 0.13 or later** (developed and
   validated with 0.14.2). A single tool; nothing else to install.
-- The **fonts are bundled** in `fonts/` (TeX Gyre Heros, TeX Gyre Cursor and
-  OpenMoji), so you do not have to install them on your system.
+- The **fonts are bundled** in `fonts/` (TeX Gyre Heros, TeX Gyre Cursor, New
+  Computer Modern Math and OpenMoji), so you do not have to install them on your
+  system.
 - The packages it uses (`mitex`, `glossarium`, `subpar`) are downloaded
   automatically from [Typst Universe](https://typst.app/universe/) the first time
   you compile (with an internet connection); afterwards they stay in the local
@@ -43,17 +44,19 @@ With Typst installed, from the project folder:
 
 ```bash
 # Normal PDF while you work
-typst compile --font-path fonts main.typ
+typst compile --font-path fonts --ignore-system-fonts --ignore-embedded-fonts main.typ
 
 # Recompile on save (live preview)
-typst watch --font-path fonts main.typ
+typst watch --font-path fonts --ignore-system-fonts --ignore-embedded-fonts main.typ
 
 # PDF/A-2b for the final submission (see the PDF/A section)
-typst compile --pdf-standard a-2b --font-path fonts main.typ
+typst compile --pdf-standard a-2b --font-path fonts --ignore-system-fonts --ignore-embedded-fonts main.typ
 ```
 
-`--font-path fonts` tells Typst to use the template's bundled fonts. The result
-is `main.pdf`.
+`--font-path fonts` tells Typst to use the template's fonts, and
+`--ignore-system-fonts` and `--ignore-embedded-fonts` tell it to use no others:
+neither your system's nor the ones built into Typst. That way the PDF comes out
+with the same fonts on any machine. The result is `main.pdf`.
 
 ### In VS Code (Tinymist extension)
 
@@ -101,7 +104,7 @@ chapters/
 bibliography/
   bibliography.bib      Your references (BibTeX format)
 
-fonts/                  Bundled fonts (Heros, Cursor, OpenMoji)
+fonts/                  Bundled fonts (Heros, Cursor, NCM Math, OpenMoji)
 images/
   coverpage/            UC3M and license logos
   examples/             Images used by the demo chapter
@@ -152,7 +155,7 @@ format with embedded fonts and metadata. To generate it:
 2. Compile with the PDF/A standard enabled:
 
    ```bash
-   typst compile --pdf-standard a-2b --font-path fonts main.typ
+   typst compile --pdf-standard a-2b --font-path fonts --ignore-system-fonts --ignore-embedded-fonts main.typ
    ```
 
 3. *(Optional)* Run the bookmark and metadata touch-up:
