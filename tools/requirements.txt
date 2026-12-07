@@ -1,5 +1,0 @@
-# Dependency for tools/polish.py (optional PDF/A-safe PDF touch-up).
-# Tested with PyMuPDF 1.27.2.3. The range allows updates within 1.x (the script
-# uses stable APIs) and avoids a possibly breaking 2.x major change.
-# Install with:  pip install -r tools/requirements.txt
-pymupdf>=1.27,<2

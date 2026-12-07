@@ -40,6 +40,10 @@ and this template adheres to [Semantic Versioning](https://semver.org/).
   instead of "0.13 or later"; and for typst.app it explains what happens if
   `fonts/` is not uploaded, how to check the fonts of the downloaded PDF and
   that its Typst version may not be the local one.
+- **`tools/polish.py` declares its dependency inside the script itself**, with
+  the PEP 723 standard, and runs with `uv run tools/polish.py`.
+  `tools/requirements.txt` is gone. Compiling the template still needs nothing
+  but Typst and `fonts/`.
 
 ## [1.0.0] - 2026-05-24
 

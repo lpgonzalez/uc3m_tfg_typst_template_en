@@ -32,9 +32,9 @@ compilation, this is your option.
   automatically from [Typst Universe](https://typst.app/universe/) the first time
   you compile (with an internet connection); afterwards they stay in the local
   cache.
-- *Optional:* [Python](https://www.python.org/) with
-  [PyMuPDF](https://pymupdf.readthedocs.io/) (`pip install -r tools/requirements.txt`)
-  only if you want to run `tools/polish.py` (see below).
+- Nothing else: Typst and `fonts/` are enough to compile. The optional
+  `tools/polish.py` touch-up also needs [uv](https://docs.astral.sh/uv/) (see
+  below), but it is not needed to compile.
 
 ---
 
@@ -185,7 +185,7 @@ format with embedded fonts and metadata. To generate it:
 3. *(Optional)* Run the bookmark and metadata touch-up:
 
    ```bash
-   python tools/polish.py
+   uv run tools/polish.py
    ```
 
 4. Validate the result with [veraPDF](https://verapdf.org) or Adobe Preflight
@@ -212,6 +212,18 @@ It is entirely **optional**: if you do not run it, the PDF is still valid, but t
 bookmarks will carry numbers and the document will not open the panel
 automatically. The `Template.*` values are edited in `tools/template_info.json`
 (maintained by whoever maintains the template, not by students for each thesis).
+
+**It is a maintainer's tool, not a requirement to compile**: compiling only
+needs Typst and `fonts/`. It needs Python 3.10 or later and PyMuPDF, which are
+declared inside the script itself, in its `# /// script` block (the PEP 723
+standard). [uv](https://docs.astral.sh/uv/) reads that block and prepares a
+separate environment with the dependency, so nothing is installed by hand:
+
+```bash
+uv run tools/polish.py
+```
+
+Any other tool that understands PEP 723 works the same.
 
 ---
 

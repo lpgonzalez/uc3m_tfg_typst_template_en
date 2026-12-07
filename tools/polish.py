@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# /// script
+# requires-python = ">=3.10"
+# dependencies = ["pymupdf>=1.27,<2"]
+# ///
 # =====================================================================
 #  polish.py  —  PDF/A-safe touch-ups for the PDF produced by Typst
 #  ---------------------------------------------------------------------
@@ -16,11 +20,13 @@
 #  natively in lib/ai-declaration.typ, so there is nothing to do here for it.
 #
 #  Usage:
-#      python tools/polish.py                 # touch up main.pdf in place
-#      python tools/polish.py input.pdf       # touch up that PDF in place
-#      python tools/polish.py in.pdf out.pdf
+#      uv run tools/polish.py                 # touch up main.pdf in place
+#      uv run tools/polish.py input.pdf       # touch up that PDF in place
+#      uv run tools/polish.py in.pdf out.pdf
 #
-#  Requirement:  pip install pymupdf
+#  Requirement: PyMuPDF, declared in the "script" block above (PEP 723). uv
+#  reads it and installs the dependency in a separate environment; any other
+#  tool that understands PEP 723 works the same.
 #  Recompile main.pdf before running it (the update is incremental).
 #  The Template.* values are edited in tools/template_info.json.
 # =====================================================================
@@ -34,7 +40,7 @@ import shutil
 try:
     import fitz  # PyMuPDF
 except ImportError:
-    sys.exit("PyMuPDF is missing. Install it with:  pip install -r tools/requirements.txt")
+    sys.exit("PyMuPDF is missing. Run the script with:  uv run tools/polish.py")
 
 # File with the template metadata (next to this script).
 _INFO_JSON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "template_info.json")
