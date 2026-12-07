@@ -304,6 +304,8 @@ You can also write maths with LaTeX syntax thanks to #emph[mitex]:
 
 Colour emojis (automatic with OpenMoji): 🌹 🍃 🚀 ✅
 
+The emojis are by #link("https://openmoji.org")[OpenMoji], licensed under CC BY-SA 4.0.
+
 // Any emoji is composed from its Unicode character; OpenMoji (embedded in the
 // template) draws it in colour. Full list of codes:
 // https://www.unicode.org/emoji/charts/full-emoji-list.html

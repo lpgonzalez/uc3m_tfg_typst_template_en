@@ -12,6 +12,10 @@ and this template adheres to [Semantic Versioning](https://semver.org/).
   UC3M, as the LaTeX template does.
 - The template compiles again with Typst 0.15.1: the *mitex* package moves
   from version 0.2.4, which fails with it, to 0.2.7.
+- **Font licenses**: the README said the whole template was MIT, and the fonts
+  in `fonts/` have their own. It now has a licenses section, each font carries
+  its license text in `fonts/`, and the demo chapter credits OpenMoji, as its
+  CC BY-SA 4.0 license asks.
 
 ### Changed
 - **All fonts come from `fonts/`**, and compilation uses no others: neither

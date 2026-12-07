@@ -227,7 +227,24 @@ Typst.
 
 ---
 
-## License
+## Licenses
 
-This template is distributed under the **MIT** license (see [LICENSE](LICENSE)):
+**The template** (the `.typ` files, `tools/`, this README and the rest of its
+own files) is distributed under the **MIT** license (see [LICENSE](LICENSE)):
 you may use, modify and redistribute it freely, including your own thesis.
+
+**The MIT license does not cover the fonts** in `fonts/`. Each has its own
+license, whose text sits next to it:
+
+| Font | File | Authors | License |
+| --- | --- | --- | --- |
+| TeX Gyre Heros and TeX Gyre Cursor | `texgyreheros-*.otf`, `texgyrecursor-*.otf` | B. Jackowski and J. M. Nowacki (GUST e-foundry) | GUST Font License, in [`fonts/GUST-FONT-LICENSE.txt`](fonts/GUST-FONT-LICENSE.txt) |
+| New Computer Modern Math | `NewCMMath-Book.otf` | Antonis Tsolomitis | GUST Font License, in [`fonts/GUST-FONT-LICENSE.txt`](fonts/GUST-FONT-LICENSE.txt) |
+| OpenMoji | `OpenMoji-color-glyf_colr_0.ttf` | HfG Schwäbisch Gmünd, [openmoji.org](https://openmoji.org) | CC BY-SA 4.0, in [`fonts/OpenMoji-LICENSE.txt`](fonts/OpenMoji-LICENSE.txt) |
+
+OpenMoji's license asks for attribution: if your thesis uses emojis, read it.
+The fonts are taken unmodified from [CTAN](https://ctan.org/) and from the
+[OpenMoji](https://openmoji.org) project.
+
+**Nor does the MIT license cover the logos** in `images/` (UC3M's, Creative
+Commons' and GUL's), which belong to their owners.
