@@ -5,7 +5,7 @@ All notable changes to this template are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this template adheres to [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.1.0] - 2026-12-07
 
 ### Added
 - **`tools/check.sh`**, for maintainers: compiles and checks what Typst does
@@ -16,20 +16,6 @@ and this template adheres to [Semantic Versioning](https://semver.org/).
   path after it, it leaves the checked PDF there.
 - The README explains how to get a reproducible PDF with `SOURCE_DATE_EPOCH`,
   and that the Typst version goes inside the PDF.
-
-### Fixed
-- The AI-use declaration now links the personal data guide published by
-  UC3M, as the LaTeX template does.
-- The template compiles again with Typst 0.15.1: the *mitex* package moves
-  from version 0.2.4, which fails with it, to 0.2.7.
-- **Font licenses**: the README said the whole template was MIT, and the fonts
-  in `fonts/` have their own. It now has a licenses section, each font carries
-  its license text in `fonts/`, and the demo chapter credits OpenMoji, as its
-  CC BY-SA 4.0 license asks.
-- **`tools/polish.py` no longer changes the PDF identifier** (`/ID`) when
-  touching it up, so two touched-up compilations of the same document give the
-  same PDF. And it uses `import pymupdf`, because the `fitz` name is
-  deprecated.
 
 ### Changed
 - **All fonts come from `fonts/`**, and compilation uses no others: neither
@@ -54,6 +40,20 @@ and this template adheres to [Semantic Versioning](https://semver.org/).
 - **The VS Code preview does not use system fonts**
   (`"tinymist.systemFonts": false`), and the README warns that it is not
   identical to the final PDF.
+
+### Fixed
+- The AI-use declaration now links the personal data guide published by
+  UC3M, as the LaTeX template does.
+- The template compiles again with Typst 0.15.1: the *mitex* package moves
+  from version 0.2.4, which fails with it, to 0.2.7.
+- **Font licenses**: the README said the whole template was MIT, and the fonts
+  in `fonts/` have their own. It now has a licenses section, each font carries
+  its license text in `fonts/`, and the demo chapter credits OpenMoji, as its
+  CC BY-SA 4.0 license asks.
+- **`tools/polish.py` no longer changes the PDF identifier** (`/ID`) when
+  touching it up, so two touched-up compilations of the same document give the
+  same PDF. And it uses `import pymupdf`, because the `fitz` name is
+  deprecated.
 
 ## [1.0.0] - 2026-05-24
 

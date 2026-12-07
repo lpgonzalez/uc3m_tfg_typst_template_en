@@ -3,7 +3,7 @@
   "Template.URL": "https://github.com/lpgonzalez/uc3m_tfg_typst_template_en",
   "Template.Author": "Lisardo Prieto González",
   "Template.Contributors": "None yet",
-  "Template.Version": "1.0.0",
-  "Template.Date": "2026-05-24",
+  "Template.Version": "1.1.0",
+  "Template.Date": "2026-12-07",
   "Template.Comments": "UC3M Bachelor's Thesis template ported to Typst (a faithful replica of the LaTeX version): official cover, Generative AI use declaration, PDF/A-2b output and embedded fonts. Based on the official UC3M template, with own developments and improvements contributed by former students."
 }
