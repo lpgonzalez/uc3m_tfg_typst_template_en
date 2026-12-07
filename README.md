@@ -21,8 +21,10 @@ compilation, this is your option.
 
 ## Requirements
 
-- **[Typst](https://github.com/typst/typst) 0.13 or later** (developed and
-  validated with 0.14.2). A single tool; nothing else to install.
+- **[Typst](https://github.com/typst/typst) 0.15.1**, the version it is checked
+  with. It may work with others, but that is not checked: with 0.15.1, for
+  instance, version 1.0.0 of the template stopped compiling. A single tool;
+  nothing else to install.
 - The **fonts are bundled** in `fonts/` (TeX Gyre Heros, TeX Gyre Cursor, New
   Computer Modern Math and OpenMoji), so you do not have to install them on your
   system.
@@ -70,6 +72,27 @@ preview button.
 Create a project and **upload the whole folder, including `fonts/`**. The app
 detects the project fonts automatically. PDF/A export from the web interface is
 limited; for the final file use the local command line.
+
+**Without `fonts/`, typst.app only warns about some of them.** The service has
+its own fonts and cannot be told not to use them: if `fonts/` is missing, it
+warns ("unknown font family") about the ones it does not have, such as
+OpenMoji, and silently uses its own copy of the ones it does have, such as
+Heros and Cursor. To check the downloaded PDF, look at its fonts with
+`pdffonts`, from the `poppler-utils` package (on Linux or WSL):
+
+```bash
+pdffonts main.pdf
+```
+
+Ignoring the six letters and the "+" at the start of each name, none may
+appear other than TeXGyreHeros, TeXGyreCursor, NewCMMath or OpenMojiColor; if
+another one appears (another emoji font, for instance), something has been
+substituted.
+
+**typst.app's Typst version may not be yours**: the service updates on its
+own, and a document that compiles in one may fail or change in the other. The
+version it was compiled with goes inside the PDF, in the *Creator* field, which
+`pdfinfo main.pdf` shows.
 
 ---
 

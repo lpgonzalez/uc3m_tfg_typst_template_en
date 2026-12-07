@@ -36,6 +36,10 @@ and this template adheres to [Semantic Versioning](https://semver.org/).
   goes through OpenMoji.
 - **List bullets are LaTeX's** (•, –, ∗, ·), which are in TeX Gyre Heros,
   instead of Typst's defaults.
+- **The README asks for Typst 0.15.1**, the version it is checked with,
+  instead of "0.13 or later"; and for typst.app it explains what happens if
+  `fonts/` is not uploaded, how to check the fonts of the downloaded PDF and
+  that its Typst version may not be the local one.
 
 ## [1.0.0] - 2026-05-24
 
