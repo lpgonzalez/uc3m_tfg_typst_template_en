@@ -7,6 +7,13 @@ and this template adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- **`tools/check.sh`**, for maintainers: compiles and checks what Typst does
+  not say (the exact fonts in the PDF, the pages, that the PDF is reproducible
+  and that every generated section has content).
+- The README explains how to get a reproducible PDF with `SOURCE_DATE_EPOCH`,
+  and that the Typst version goes inside the PDF.
+
 ### Fixed
 - The AI-use declaration now links the personal data guide published by
   UC3M, as the LaTeX template does.

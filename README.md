@@ -110,6 +110,7 @@ images/
   examples/             Images used by the demo chapter
 
 tools/
+  check.sh              Template check (for maintainers)
   polish.py             Optional PDF touch-up (bookmarks + metadata)
   template_info.json    Template metadata (version/provenance)
 ```
@@ -188,6 +189,51 @@ It is entirely **optional**: if you do not run it, the PDF is still valid, but t
 bookmarks will carry numbers and the document will not open the panel
 automatically. The `Template.*` values are edited in `tools/template_info.json`
 (maintained by whoever maintains the template, not by students for each thesis).
+
+---
+
+## Checking the template (for maintainers)
+
+`tools/check.sh` compiles the template and checks what Typst does not say:
+Typst finishes fine even if it swaps one font for another or leaves an index
+empty. It needs Typst and the `pdffonts`, `pdfinfo` and `pdftotext` commands,
+which come in the `poppler-utils` package of Linux distributions. From the
+project folder:
+
+```bash
+bash tools/check.sh
+```
+
+If everything is fine, it ends with "All good." and exits with 0; if not, it
+marks every failing check with "FAIL" (in red, in a terminal) and exits with 1.
+It checks:
+
+- that Typst exits with 0 and no warnings;
+- that two compilations give the same PDF, byte for byte;
+- the number of pages;
+- that the fonts in the PDF are exactly the expected ones from `fonts/`, and
+  that all of them are embedded;
+- that every generated section (the three indexes, the abstract, the resumen,
+  the acronyms, the glossary, the bibliography and the AI declaration) contains
+  a text that only appears if it was generated.
+
+It checks the template as published, with the demo chapter: with a real thesis
+inside, it fails, and that is expected.
+
+### A reproducible PDF
+
+Typst stores the compilation date in the PDF, so two compilations of the same
+document give different files. With the `SOURCE_DATE_EPOCH` variable (a fixed
+date, in seconds since 1970) they give the same one, byte for byte:
+
+```bash
+SOURCE_DATE_EPOCH=1764547200 typst compile --font-path fonts --ignore-system-fonts --ignore-embedded-fonts main.typ
+```
+
+If you compile twice and `sha256sum main.pdf` gives the same sum, it is
+reproducible. **The Typst version also goes inside the PDF** (in the *Creator*
+field, which `pdfinfo main.pdf` shows): when Typst is updated, the sum changes
+even though the document has not.
 
 ---
 

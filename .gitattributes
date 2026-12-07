@@ -11,3 +11,4 @@ images/*      linguist-vendored
 # The PDF touch-up is an optional build utility; it should not count as the
 # repository's main language (this is a Typst project).
 tools/*.py    linguist-detectable=false
+tools/*.sh    linguist-detectable=false
